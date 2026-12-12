@@ -2,7 +2,7 @@
 
 Official BIT HUB THETA pre-launch promotional microsite — **THE PYQ DROP**.
 
-A ~14-second cinematic reveal for first-year BIT Mesra students, built to send them to
+A ~22-second cinematic reveal for first-year BIT Mesra students, built to send them to
 our WhatsApp channel and Instagram page. It is a static site written in HTML, CSS and vanilla JavaScript.
 It has no build step, no backend, no environment variables and no third-party requests.
 
@@ -12,11 +12,13 @@ It has no build step, no backend, no environment variables and no third-party re
 
 | # | Scene | Duration | Content |
 |---|-------|----------|---------|
-| 1 | The Hook | 3.4 s | "HEY, FIRST YEARS." → "Looking for your next exam's PYQs?" over drifting question-paper silhouettes |
-| 2 | The Suspense | 2.3 s | "You're a little early." with slow embers |
-| 3 | The Promise | 3.3 s | "But don't worry." → "This upcoming semester, we'll be there for you." and the brand mark fades in |
-| 4 | The Grand Reveal | 6.0 s | "NEW SEMESTER." / "NEW BEGINNING." / "ONE PLATFORM." → particles converge → logo reveal (iris mask, shockwave ring, light sweep, halo) → "YOUR NEXT SEMESTER." **"SORTED."** |
+| 1 | The Hook | 5.2 s | Camera flies forward through drifting question papers; "HEY, FIRST YEARS." pulls into focus letter by letter → "Looking for your next exam's PYQs?" |
+| 2 | The Suspense | 3.8 s | "You're a little early." with a slowly drawn orange time-line |
+| 3 | The Promise | 5.0 s | God rays from above, brand mark appears, "But don't worry." → "This upcoming semester, we'll be there for you." |
+| 4 | The Grand Reveal | 7.8 s | "NEW SEMESTER." / "NEW BEGINNING." / "ONE PLATFORM." → light pulls in → flash, double shockwave, anamorphic lens flare, logo iris reveal → "YOUR NEXT SEMESTER." **"SORTED."** |
 | 5 | Final screen | stays on screen | Logo, headline, two CTAs, sign-off, replay button |
+
+Cinematic letterbox bars frame the film and open up when the final screen arrives. No audio.
 
 - A **Skip** button is always visible during the intro. The **Esc** key also skips.
 - **Replay the reveal** restarts the sequence from the final screen.

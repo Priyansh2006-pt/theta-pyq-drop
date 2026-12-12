@@ -35,48 +35,54 @@
     setVh();
     window.addEventListener("resize", setVh, { passive: true });
 
-    /* ---------- Split text into masked words ---------- */
-    var splitTargets = document.querySelectorAll("[data-split]");
-    Array.prototype.forEach.call(splitTargets, function (el) {
-      var counter = { i: 0 };
-      splitNode(el, counter);
+    /* ---------- Split text: words (masked) or characters (focus-pull) ---------- */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-split]"), function (el) {
+      var mode = el.getAttribute("data-split") === "chars" ? "chars" : "words";
+      el.classList.add("split--" + mode);
+      splitNode(el, { i: 0 }, mode);
     });
 
-    function splitNode(node, counter) {
-      var children = Array.prototype.slice.call(node.childNodes);
-      children.forEach(function (child) {
+    function splitNode(node, counter, mode) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
         if (child.nodeType === 3) {
-          var parts = child.textContent.split(/(\s+)/);
           var frag = document.createDocumentFragment();
-          parts.forEach(function (part) {
+          child.textContent.split(/(\s+)/).forEach(function (part) {
             if (!part) return;
             if (/^\s+$/.test(part)) {
               frag.appendChild(document.createTextNode(" "));
+              return;
+            }
+            var w = document.createElement("span");
+            w.className = "w";
+            if (mode === "chars") {
+              Array.prototype.forEach.call(part, function (ch) {
+                var c = document.createElement("span");
+                c.className = "ch";
+                c.style.setProperty("--i", counter.i++);
+                c.textContent = ch;
+                w.appendChild(c);
+              });
             } else {
-              var w = document.createElement("span");
-              w.className = "w";
               var wi = document.createElement("span");
               wi.className = "wi";
               wi.style.setProperty("--i", counter.i++);
               wi.textContent = part;
               w.appendChild(wi);
-              frag.appendChild(w);
             }
+            frag.appendChild(w);
           });
           node.replaceChild(frag, child);
         } else if (child.nodeType === 1) {
-          splitNode(child, counter);
+          splitNode(child, counter, mode);
         }
       });
     }
 
-    /* ---------- Particles ---------- */
+    /* ---------- Particles & parallax ---------- */
     var particles = createParticles(document.getElementById("particles"), reduceMotion);
-
-    /* ---------- Pointer / tilt parallax ---------- */
     if (!reduceMotion) setupParallax();
 
-    /* ---------- Timeline ---------- */
+    /* ---------- Elements ---------- */
     var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
     var segs = Array.prototype.slice.call(document.querySelectorAll(".progress__seg > i"));
     var heroLogo = document.getElementById("heroLogo");
@@ -84,6 +90,7 @@
     var replayBtn = document.getElementById("replay");
     var headline = document.getElementById("finalHeadline");
 
+    /* ---------- Timeline ---------- */
     var starts = [];
     var total = 0;
     scenes.forEach(function (s) {
@@ -96,28 +103,31 @@
     var events = buildEvents();
     var state = { playing: false, elapsed: 0, last: 0, idx: 0, raf: 0 };
 
+    function at(list, t, fn) { list.push({ t: t, fn: fn }); }
+
     function buildEvents() {
       var ev = [];
       scenes.forEach(function (scene, i) {
         var t0 = starts[i].start;
-        ev.push({ t: t0, fn: function () { enterScene(i); } });
+        at(ev, t0, function () { enterScene(i); });
         Array.prototype.forEach.call(scene.querySelectorAll("[data-at]"), function (el) {
-          var at = parseInt(el.getAttribute("data-at"), 10) || 0;
-          ev.push({ t: t0 + at, fn: function () { el.classList.add("in"); } });
-          var out = el.getAttribute("data-out");
-          if (out) ev.push({ t: t0 + parseInt(out, 10), fn: function () { el.classList.add("out"); } });
+          at(ev, t0 + (parseInt(el.getAttribute("data-at"), 10) || 0), function () { el.classList.add("in"); });
+          var outAt = el.getAttribute("data-out");
+          if (outAt) at(ev, t0 + parseInt(outAt, 10), function () { el.classList.add("out"); });
         });
       });
 
-      // Grand reveal choreography (scene 4)
-      var r = starts[3].start;
-      ev.push({ t: r + 2250, fn: function () { particles.converge(logoCenter()); } });
-      ev.push({ t: r + 2650, fn: function () {
+      var s1 = starts[0].start, s2 = starts[1].start, s3 = starts[2].start, r = starts[3].start;
+
+      // Grand reveal choreography
+      at(ev, r + 2900, function () { particles.converge(logoCenter()); body.classList.add("fx-charge"); });
+      at(ev, r + 3600, function () {
+        body.classList.remove("fx-charge");
         body.classList.add("fx-burst");
         particles.burst(logoCenter());
-      } });
-      ev.push({ t: r + 4600, fn: function () { body.classList.remove("fx-burst"); } });
-      ev.push({ t: total, fn: function () { showFinal(false); } });
+      });
+      at(ev, r + 5600, function () { body.classList.remove("fx-burst"); });
+      at(ev, total, function () { showFinal(false); });
 
       ev.sort(function (a, b) { return a.t - b.t; });
       return ev;
@@ -140,19 +150,19 @@
           s.classList.remove("is-active");
           s.classList.add("is-leaving");
           (function (el) {
-            setTimeout(function () { el.classList.remove("is-leaving"); }, 900);
+            setTimeout(function () { el.classList.remove("is-leaving"); }, 1300);
           })(s);
         }
       });
-      if (i === 1) particles.setMode("drift", 0.6);
+      if (i === 1) particles.setMode("drift", 0.55);
       if (i === 2) particles.setMode("drift", 1);
       if (i === 3) particles.setMode("drift", 0.8);
     }
 
-    function tick(now) {
+    function tick(nowTs) {
       if (!state.playing) return;
-      var dt = Math.min(now - state.last, 100); // cap: background tabs don't jump ahead
-      state.last = now;
+      var dt = Math.min(nowTs - state.last, 100); // background tabs don't jump ahead
+      state.last = nowTs;
       state.elapsed += dt;
 
       while (state.idx < events.length && events[state.idx].t <= state.elapsed) {
@@ -165,7 +175,6 @@
         p = p < 0 ? 0 : p > 1 ? 1 : p;
         segs[k].style.transform = "scaleX(" + p.toFixed(4) + ")";
       }
-
       state.raf = requestAnimationFrame(tick);
     }
 
@@ -175,7 +184,7 @@
       });
       scenes.forEach(function (s) { s.classList.remove("is-active", "is-leaving"); });
       segs.forEach(function (s) { s.style.transform = "scaleX(0)"; });
-      body.classList.remove("fx-burst", "is-final");
+      body.classList.remove("fx-burst", "fx-charge", "is-final");
     }
 
     function play() {
@@ -196,11 +205,10 @@
       state.playing = false;
       cancelAnimationFrame(state.raf);
       segs.forEach(function (s) { s.style.transform = "scaleX(1)"; });
-      body.classList.remove("is-playing", "fx-burst");
+      body.classList.remove("is-playing", "fx-burst", "fx-charge");
       body.classList.add("is-final");
       body.setAttribute("data-scene", "final");
       particles.setMode("calm", 0.55);
-      // Hand focus to the headline so keyboard & screen-reader users land on the message.
       setTimeout(function () {
         try { headline.focus({ preventScroll: true }); } catch (e) { headline.focus(); }
       }, skipped ? 50 : 400);
@@ -208,6 +216,7 @@
 
     skipBtn.addEventListener("click", function () { showFinal(true); });
     replayBtn.addEventListener("click", play);
+
     document.addEventListener("keydown", function (e) {
       if (state.playing && (e.key === "Escape" || e.key === "Esc")) showFinal(true);
     });
