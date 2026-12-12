@@ -37,7 +37,8 @@ theta-pyq-drop/
 │   ├── logo-mark.png       # display copy of the official logo with its flat backdrop made transparent
 │   ├── favicon.png         # 64×64, from the official logo
 │   ├── apple-touch-icon.png
-│   ├── og-preview.png      # 1200×630 social link preview
+│   ├── og-preview.png      # 1200×630 original link preview (archived)
+│   ├── og-pyq-v2.png       # 1200×630 current link preview: "Finding PYQs for your next paper? Click here"
 │   └── fonts/              # self-hosted Space Grotesk 700, Inter 400/500/600 (SIL OFL)
 └── README.md
 ```
