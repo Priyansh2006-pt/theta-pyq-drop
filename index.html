@@ -43,6 +43,7 @@
   <div class="ambient" aria-hidden="true">
     <div class="light light--key"></div>
     <div class="light light--rim"></div>
+    <div class="rays"></div>
     <canvas class="particles" id="particles"></canvas>
     <div class="vignette"></div>
     <div class="grain"></div>
@@ -50,6 +51,10 @@
 
   <!-- ============ CINEMATIC INTRO (enhancement, JS only) ============ -->
   <div class="intro" id="intro" role="region" aria-label="The PYQ Drop intro sequence">
+
+    <div class="letterbox" aria-hidden="true"></div>
+    <div class="flash" aria-hidden="true"></div>
+
     <div class="intro__chrome">
       <div class="progress" aria-hidden="true">
         <span class="progress__seg"><i></i></span>
@@ -59,68 +64,77 @@
       </div>
       <div class="intro__bar">
         <span class="intro__tag">THE PYQ DROP</span>
-        <button class="skip" id="skip" type="button">Skip <span aria-hidden="true">→</span></button>
+        <div class="intro__actions">
+          <button class="skip" id="skip" type="button">Skip <span aria-hidden="true">→</span></button>
+        </div>
       </div>
     </div>
 
     <!-- Abstract question-paper silhouettes (decorative) -->
     <div class="papers" aria-hidden="true">
-      <div class="paper paper--1"><b>Q1.</b><i></i><i></i><i class="s"></i><b>Q2.</b><i></i><i class="s"></i><i></i><b>Q3.</b><i></i><i class="s"></i></div>
-      <div class="paper paper--2"><b>Q1.</b><i></i><i class="s"></i><i></i><b>Q2.</b><i></i><i></i><i class="s"></i><b>Q3.</b><i></i></div>
-      <div class="paper paper--3"><b>Q4.</b><i></i><i></i><i class="s"></i><b>Q5.</b><i></i><i class="s"></i><i></i></div>
-      <div class="paper paper--4"><b>Q2.</b><i></i><i class="s"></i><i></i><b>Q3.</b><i></i><i></i></div>
-      <div class="paper paper--5"><b>Q6.</b><i></i><i class="s"></i><i></i><b>Q7.</b><i></i></div>
+      <div class="papers__dolly">
+        <div class="paper paper--1"><b>Q1.</b><i></i><i></i><i class="s"></i><b>Q2.</b><i></i><i class="s"></i><i></i><b>Q3.</b><i></i><i class="s"></i></div>
+        <div class="paper paper--2"><b>Q1.</b><i></i><i class="s"></i><i></i><b>Q2.</b><i></i><i></i><i class="s"></i><b>Q3.</b><i></i></div>
+        <div class="paper paper--3"><b>Q4.</b><i></i><i></i><i class="s"></i><b>Q5.</b><i></i><i class="s"></i><i></i></div>
+        <div class="paper paper--4"><b>Q2.</b><i></i><i class="s"></i><i></i><b>Q3.</b><i></i><i></i></div>
+        <div class="paper paper--5"><b>Q6.</b><i></i><i class="s"></i><i></i><b>Q7.</b><i></i></div>
+        <div class="paper paper--6"><b>Q8.</b><i></i><i class="s"></i><i></i><i></i></div>
+        <div class="paper paper--7"><b>Q1.</b><i></i><i></i><i class="s"></i></div>
+      </div>
     </div>
 
     <div class="stage" id="stage">
       <!-- Scene 1 — The Hook -->
-      <section class="scene scene--hook" data-dur="3400" aria-label="Scene 1">
+      <section class="scene scene--hook" data-dur="5200" aria-label="Scene 1">
         <div class="camera">
-          <p class="kicker reveal" data-at="150">A message for you</p>
-          <h2 class="display display--xl" data-split data-at="350">HEY, FIRST YEARS.</h2>
-          <p class="lede" data-split data-at="1350">Looking for your next exam's <span class="accent">PYQs?</span></p>
+          <p class="kicker reveal" data-at="300">A message for you</p>
+          <h2 class="display display--xl" data-split="chars" data-at="800">HEY, FIRST YEARS.</h2>
+          <p class="lede" data-split data-at="2500">Looking for your next exam's <span class="accent">PYQs?</span></p>
         </div>
       </section>
 
       <!-- Scene 2 — The Suspense -->
-      <section class="scene scene--suspense" data-dur="2300" aria-label="Scene 2">
+      <section class="scene scene--suspense" data-dur="3800" aria-label="Scene 2">
         <div class="camera">
-          <h2 class="display display--lg" data-split data-at="250">You're a little <span class="accent">early.</span></h2>
-          <span class="dots reveal" data-at="1100" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 class="display display--lg" data-split="chars" data-at="500">You're a little <span class="accent">early.</span></h2>
+          <span class="tline reveal" data-at="1500" aria-hidden="true"><i></i></span>
+          <span class="dots reveal" data-at="2000" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
       </section>
 
       <!-- Scene 3 — The Promise -->
-      <section class="scene scene--promise" data-dur="3300" aria-label="Scene 3">
+      <section class="scene scene--promise" data-dur="5000" aria-label="Scene 3">
         <div class="camera">
-          <div class="mark reveal" data-at="100"><img src="assets/logo-mark.png" alt="" width="500" height="500" decoding="async"></div>
-          <h2 class="display display--lg" data-split data-at="300">But don't worry.</h2>
-          <p class="lede lede--promise" data-split data-at="1150">This upcoming semester, <span class="ivory">we'll be there for you.</span></p>
+          <div class="mark reveal" data-at="300"><img src="assets/logo-mark.png" alt="" width="500" height="500" decoding="async"></div>
+          <h2 class="display display--lg" data-split="chars" data-at="800">But don't worry.</h2>
+          <p class="lede lede--promise" data-split data-at="2300">This upcoming semester, <span class="ivory">we'll be there for you.</span></p>
         </div>
       </section>
 
       <!-- Scene 4 — The Grand Reveal -->
-      <section class="scene scene--reveal" data-dur="6000" aria-label="Scene 4">
+      <section class="scene scene--reveal" data-dur="7800" aria-label="Scene 4">
         <div class="camera">
           <div class="triad">
-            <p class="triad__line reveal" data-at="100" data-out="2350"><span>NEW SEMESTER.</span></p>
-            <p class="triad__line reveal" data-at="750" data-out="2350"><span>NEW BEGINNING.</span></p>
-            <p class="triad__line triad__line--accent reveal" data-at="1400" data-out="2350"><span>ONE PLATFORM.</span></p>
+            <p class="triad__line reveal" data-at="300" data-out="3200"><span>NEW SEMESTER.</span></p>
+            <p class="triad__line reveal" data-at="1150" data-out="3200"><span>NEW BEGINNING.</span></p>
+            <p class="triad__line triad__line--accent reveal" data-at="2000" data-out="3200"><span>ONE PLATFORM.</span></p>
           </div>
-          <div class="hero-logo reveal" data-at="2650" id="heroLogo">
+          <div class="hero-logo reveal" data-at="3600" id="heroLogo">
             <div class="hero-logo__stage">
               <div class="hero-logo__halo"></div>
               <div class="hero-logo__ring"></div>
+              <div class="hero-logo__ring hero-logo__ring--2"></div>
               <div class="hero-logo__frame">
                 <img src="assets/logo-mark.png" alt="BIT HUB THETA logo" width="500" height="500" decoding="async">
               </div>
               <span class="hero-logo__sweep"></span>
+              <span class="hero-logo__flare" aria-hidden="true"></span>
             </div>
-            <p class="wordmark reveal" data-at="3350">BIT HUB THETA</p>
+            <p class="wordmark reveal" data-at="4400">BIT HUB THETA</p>
           </div>
           <div class="sorted">
-            <p class="sorted__pre reveal" data-at="3800">YOUR NEXT SEMESTER.</p>
-            <p class="sorted__word reveal" data-at="4400"><span>SORTED.</span></p>
+            <p class="sorted__pre reveal" data-at="5100">YOUR NEXT SEMESTER.</p>
+            <p class="sorted__word reveal" data-at="5800"><span>SORTED.</span></p>
           </div>
         </div>
       </section>
